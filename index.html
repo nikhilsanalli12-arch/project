@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - TechWise Compare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-body">
+    <div class="background-animations">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="login-container glass-panel">
+        <div class="login-header">
+            <h1>TechWise <span>Compare</span></h1>
+            <p>Find the best electronics. Compare. Decide.</p>
+        </div>
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="username">Enter your name to continue</label>
+                <input type="text" id="username" placeholder="e.g. John Doe" required autocomplete="off">
+                <span class="error-message" id="loginError">Name cannot be empty.</span>
+            </div>
+            <button type="submit" class="btn btn-primary gradient-btn">Get Started</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            const errorSpan = document.getElementById('loginError');
+            
+            if (username === '') {
+                errorSpan.style.display = 'block';
+            } else {
+                errorSpan.style.display = 'none';
+                localStorage.setItem('techwise_username', username);
+                window.location.href = 'home.html';
+            }
+        });
+
+        // Check if already logged in
+        if(localStorage.getItem('techwise_username')) {
+            window.location.href = 'home.html';
+        }
+    </script>
+</body>
+</html>
